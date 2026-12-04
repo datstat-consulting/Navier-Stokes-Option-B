@@ -1,0 +1,2 @@
+import CorrectedAdjointGeneratorBound
+#print axioms NavierStokes.norm_correctedAdjointGenerator_le

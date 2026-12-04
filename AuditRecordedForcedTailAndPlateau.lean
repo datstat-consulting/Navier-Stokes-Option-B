@@ -1,0 +1,4 @@
+import AntiWickCollarPlateau
+import PeriodicAffineRecordedForcedTail
+#print axioms NavierStokes.expandingAntiWickMask_eq_one_of_collar
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_recordedForced_tail_or_parent

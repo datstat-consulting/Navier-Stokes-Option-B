@@ -1,0 +1,2 @@
+import PeriodicAffinePreselectedDetectorBound
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_orderZeroDetector_preselected_bound

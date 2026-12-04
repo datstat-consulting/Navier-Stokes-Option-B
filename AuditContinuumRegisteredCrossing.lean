@@ -1,0 +1,4 @@
+import PeriodicAffineMetricAdmissibleRegisteredCrossing
+import PeriodicAffineCutoffMovingCoreCell
+#print axioms NavierStokes.SolvesOn.exists_periodicLowFrequency_metricDrift_adjoint_parent_or_residual_crossing
+#print axioms NavierStokes.cutoff_support_fits_moving_centered_cells

@@ -1,0 +1,2 @@
+import PeriodicAffineUniformClassForcedStage
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_uniformClass_forcedStage

@@ -1,0 +1,2 @@
+import PeriodicAffineUniformCutoffRegistry
+#print axioms NavierStokes.SolvesOn.exists_uniform_cutoffHighInput_registry

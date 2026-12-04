@@ -1,0 +1,2 @@
+import AdjointGeneratorCutoffFormula
+#print axioms NavierStokes.adjointGenerator_formula_to_cutoffForm

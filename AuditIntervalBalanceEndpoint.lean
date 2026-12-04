@@ -1,0 +1,3 @@
+import ContinuousIntervalBalanceEndpoint
+#print axioms NavierStokes.continuousOn_eq_left_of_Ioo
+#print axioms NavierStokes.continuous_intervalBalance_at_left

@@ -1,0 +1,3 @@
+import PeriodicAffineCutoffFixedParent
+#print axioms NavierStokes.exists_cutoffAdjointHighSourceBound
+#print axioms NavierStokes.SolvesOn.cutoffAdjoint_highWork_has_registered_parent_of_uniform_bound

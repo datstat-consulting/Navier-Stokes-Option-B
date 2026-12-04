@@ -1,0 +1,76 @@
+import PeriodicAffineStrictChargedParents
+import PeriodicCoreParentBudget
+
+open Filter MeasureTheory Set
+open scoped InnerProductSpace Classical
+
+namespace NavierStokes
+
+set_option maxHeartbeats 7000000 in
+/-- A charged subinterval after a fixed reset selects a strict parent from
+    a finite registry chosen before the subinterval. The activity level is
+    fixed by the charge and the common gradient budget. -/
+theorem SolvesOn.exists_uniform_strict_charged_window_parents
+    {T ν reset d W : ℝ} {u₀ : Space → Space} {u : Velocity} {p : Pressure}
+    (hu : SolvesOn (before T) ν u₀ u p) (hreset : reset ∈ Ico 0 T)
+    (hd : 0 < d) (hW : 0 < W) :
+    ∃ level > (0 : ℝ), ∃ Λ ≥ (1 : ℝ), ∀ rootScale ≥ Λ, ∀ horizon < T,
+    ∀ U : Finset OwnershipInputPacketIndex,
+    ∃ events : Finset FloorTaylorEvent,
+      (∀ x ∈ events, reset < x.2 ∧ ∀ n ∈ ownershipInputClusterModes x.1,
+        RecurrentBlockBandExit.heatInputFloor rootScale ≤ frequencyMagnitude n) ∧
+      ∀ start finish : ℝ, reset ≤ start → start < finish → finish ≤ horizon →
+      ∀ Q : Finset OwnershipInteractionPacketIndex,
+      (∀ z ∈ Q, z.2.1 ∈ U ∧ z.2.2 ∈ U) →
+      (∀ z ∈ Q, ownershipInputPacketAboveFloor (RecurrentBlockBandExit.heatInputFloor rootScale) z.2.1 ∨
+        ownershipInputPacketAboveFloor (RecurrentBlockBandExit.heatInputFloor rootScale) z.2.2) →
+      (∫ t in Ioc start finish, cellIntegral 0 (gradientSquared (fun x => u (x, t)))) ≤ W →
+      d ^ 2 ≤ affineBundleChargeSq hu start finish Q →
+      ∃ second : Bool, ∃ P ⊆ Q,
+        (∀ z ∈ P, ownershipInputPacketAboveFloor (RecurrentBlockBandExit.heatInputFloor rootScale)
+          (if second then z.2.2 else z.2.1)) ∧
+        d ^ 2 / 2 ≤ affineBundleChargeSq hu start finish P ∧
+        ∃ x ∈ events, x.1 = P.image (fun z => if second then z.2.2 else z.2.1) ∧
+          AffineStrictParentAtLevel hu reset finish level x := by
+  classical
+  let small := d / Real.sqrt 2
+  let level := small ^ 2 / (2 * W)
+  have hsmall : 0 < small := by dsimp only [small]; positivity
+  have hlevel : 0 < level := by dsimp only [level]; positivity
+  have hhalf : small ^ 2 = d ^ 2 / 2 := by
+    dsimp only [small]
+    rw [div_pow, Real.sq_sqrt (by norm_num)]
+  obtain ⟨Λ, hΛ, hstrict⟩ := hu.exists_uniform_strict_highCluster_parents hreset hlevel
+  refine ⟨level, hlevel, Λ, hΛ, ?_⟩
+  intro rootScale hroot horizon hh U
+  obtain ⟨events, hevents, hparents⟩ := hstrict rootScale hroot horizon hh U
+  refine ⟨events, hevents, ?_⟩
+  intro start finish hrs hsf hfh Q hQ hhigh hbudget hmass
+  have hstart : 0 ≤ start := hreset.1.trans hrs
+  have hfinish : finish < T := hfh.trans_lt hh
+  obtain ⟨second, P, hPQ, hPfloor, hPmass, v, hfloor, _⟩ :=
+    hu.exists_aboveFloor_parent_of_charged_pairs hstart hsf hfinish hd hW Q hhigh hbudget hmass
+  let high (z : OwnershipInteractionPacketIndex) := if second then z.2.2 else z.2.1
+  let opp (z : OwnershipInteractionPacketIndex) := if second then z.2.1 else z.2.2
+  let H := P.image high
+  let L := P.image opp
+  have hHU : H ⊆ U := by
+    intro j hj
+    obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hj
+    have hzU := hQ z (hPQ hz)
+    cases second
+    · exact hzU.1
+    · exact hzU.2
+  have hcap := (hu.integral_ownershipInputClusterPower_le_gradient hstart hfinish L 0).trans hbudget
+  have hmass' : small ^ 2 ≤ ∑ z ∈ P, ‖∫ t in Ioc start finish,
+      ⟪ownershipInteractionPacketAtom (r := start) (s := finish) z t,
+        normalizedFourierSourceAt hu zero_lt_one 0 t⟫_ℂ‖ ^ 2 := by
+    simpa only [hhalf] using hPmass
+  obtain ⟨t, ht, htlevel⟩ := hu.exists_earlier_ownership_residual_input_power_of_integral
+    hstart hsf hfinish hsmall hW P L H second
+    (fun z hz => Finset.mem_image_of_mem opp hz) (fun z hz => Finset.mem_image_of_mem high hz) hcap hmass'
+  have htreset : t ∈ Ioo reset finish := ⟨hrs.trans_lt ht.1, ht.2⟩
+  obtain ⟨x, hx, hcluster, hstrictParent⟩ := hparents H hHU hfloor hfh ⟨t, htreset, htlevel⟩
+  exact ⟨second, P, hPQ, hPfloor, hPmass, x, hx, hcluster, hstrictParent⟩
+
+end NavierStokes

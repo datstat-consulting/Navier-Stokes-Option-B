@@ -1,0 +1,4 @@
+import TotallyBoundedWorkFamilyRestartRegistries
+import PeriodicAffineCutoffStateBoundHit
+#print axioms NavierStokes.exists_totallyBoundedWorkFamily_restart_registries
+#print axioms NavierStokes.SolvesOn.periodicAffine_cutoff_state_bound_and_hit

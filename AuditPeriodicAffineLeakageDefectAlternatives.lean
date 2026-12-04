@@ -1,0 +1,2 @@
+import PeriodicAffineLeakageDefectAlternatives
+#print axioms NavierStokes.SolvesOn.periodicAffine_metricLeakage_solenoidal_or_defect

@@ -1,0 +1,4 @@
+import AffineDualMetricFamilyUniformBound
+import PeriodicLowCutoffUniformChartCoefficients
+#print axioms NavierStokes.affineDualMetric_family_uniform_bound
+#print axioms NavierStokes.SolvesOn.periodicLowCutoff_coefficients_uniform_on_chart

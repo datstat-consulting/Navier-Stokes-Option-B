@@ -1,0 +1,2 @@
+import AffineMetricGeneratorFixedCoordinate
+#print axioms NavierStokes.exists_affineMetric_corrected_generator_with_coordinate

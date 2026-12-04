@@ -1,0 +1,4 @@
+import PhaseTailComponentSplit
+import PeriodicAffineRecordedForcedExpandingCollar
+#print axioms NavierStokes.charged_phaseTail_has_component
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_recordedForced_expandingCollar_or_parent

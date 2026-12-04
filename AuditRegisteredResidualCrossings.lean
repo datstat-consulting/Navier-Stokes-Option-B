@@ -1,0 +1,4 @@
+import MetricWeakRegisteredResidualCrossing
+import HilbertRegisteredResidualCrossing
+#print axioms NavierStokes.exists_scalar_source_or_registered_residual_crossing
+#print axioms NavierStokes.exists_projected_registeredResidual_crossing

@@ -1,0 +1,2 @@
+import AffineMetricCompactClassDetectorBound
+#print axioms NavierStokes.affineMetricOrderZeroDetector_compactClass_bound

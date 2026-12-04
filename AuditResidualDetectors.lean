@@ -1,0 +1,11 @@
+import HilbertThreeWorkAmplitudeCrossing
+import MetricWeakResidualDetectorCrossing
+import AnchoredResidualHysteresis
+import PeriodicResidualDetectorRegistry
+import PairedResidualWorkRegistries
+#print axioms NavierStokes.exists_projected_threeWork_crossing
+#print axioms NavierStokes.exists_scalar_source_or_residual_detector_crossing
+#print axioms NavierStokes.finite_of_anchoredResidual_hysteresis_hits
+#print axioms NavierStokes.exists_anchoredResidual_crossing_records
+#print axioms NavierStokes.exists_finite_restart_work_registry
+#print axioms NavierStokes.exists_pairedResidual_work_registries

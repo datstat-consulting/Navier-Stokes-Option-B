@@ -1,0 +1,2 @@
+import ExpandingCollarTailComponents
+#print axioms NavierStokes.charged_expandingCollarTail_has_component

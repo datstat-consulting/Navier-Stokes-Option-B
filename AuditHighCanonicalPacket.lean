@@ -1,0 +1,6 @@
+import PeriodicAffineHighCanonicalSlice
+import AffinePacketRepresentativeDerivative
+import AffinePacketRepresentativePointwise
+#print axioms NavierStokes.SolvesOn.periodicAffine_highConvection_eq_canonical_sourceBundle_slice
+#print axioms NavierStokes.norm_fderiv_continuous_packetRepresentative_le
+#print axioms NavierStokes.norm_continuous_packetRepresentative_le

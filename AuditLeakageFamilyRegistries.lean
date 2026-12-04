@@ -1,0 +1,4 @@
+import CompactTimeMetricLeakageFamilyRegistries
+import ParentOrRegisteredResidual
+#print axioms NavierStokes.exists_compactTime_metricLeakage_family_registries
+#print axioms NavierStokes.exists_registries_for_parent_or_combined_residual

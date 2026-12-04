@@ -1,0 +1,4 @@
+import PeriodicAffineMetricLeakageFamilyBound
+import CompactTimeInnerWorkFamilyRegistries
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_metricLeakage_family_bound
+#print axioms NavierStokes.exists_compactTime_innerWork_family_registries

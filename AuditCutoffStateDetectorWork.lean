@@ -1,0 +1,2 @@
+import CutoffStateDetectorWork
+#print axioms NavierStokes.cutoffState_detectorWork_eq

@@ -1,0 +1,2 @@
+import PeriodicAffineUniformTailParentOrShell
+#print axioms NavierStokes.SolvesOn.cutoffAdjoint_uniformBound_tailWork_parent_or_shell

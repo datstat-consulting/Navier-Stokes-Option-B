@@ -1,0 +1,3 @@
+import AffineBandCommutatorDetector
+#print axioms NavierStokes.affineBand_commutator_eq_offBandDetector
+#print axioms NavierStokes.affineBand_commutator_le_offBand

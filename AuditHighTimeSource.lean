@@ -1,0 +1,5 @@
+import PeriodicAffineHighClampedBundle
+import PeriodicAffineHighMeasurableTimeParent
+#print axioms NavierStokes.exists_aestronglyMeasurable_clamped_affineHighBundle
+#print axioms NavierStokes.memLp_physicalTime_source_of_square_budget
+#print axioms NavierStokes.SolvesOn.highFirst_measurable_physicalTime_source_has_active_parent

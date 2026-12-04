@@ -1,0 +1,2 @@
+import AffineSolenoidalComplementDefect
+#print axioms NavierStokes.solenoidalComplement_charged_work_forces_defect

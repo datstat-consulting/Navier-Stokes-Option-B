@@ -1,0 +1,2 @@
+import AffineUniformBandDiffusion
+#print axioms NavierStokes.exists_uniformlyBounded_affineBandDiffusion

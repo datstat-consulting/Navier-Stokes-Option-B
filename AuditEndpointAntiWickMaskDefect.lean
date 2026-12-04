@@ -1,0 +1,2 @@
+import EndpointAntiWickMaskDefect
+#print axioms NavierStokes.charged_endpoint_antiWick_or_maskDefect

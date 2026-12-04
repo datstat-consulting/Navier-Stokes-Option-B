@@ -1,0 +1,47 @@
+import AffineDualMetricUniformDecay
+
+open Filter MeasureTheory Set
+open scoped InnerProductSpace Topology
+
+namespace NavierStokes
+
+local notation "V" => EuclideanSpace ℝ (Fin 3)
+local notation "C³" => EuclideanSpace ℂ (Fin 3)
+local notation "Packet" => Lp C³ 2 (volume : Measure V)
+local notation "MatrixMap" => (C³ →L[ℂ] C³)
+
+noncomputable local instance : NormedSpace ℝ MatrixMap := NormedSpace.complexToReal
+local instance : IsScalarTower ℝ ℂ MatrixMap := IsScalarTower.restrictScalars ℝ ℂ MatrixMap
+local instance : IsScalarTower ℝ ℂ C³ := IsScalarTower.restrictScalars ℝ ℂ C³
+local instance : IsScalarTower ℝ ℂ Packet := IsScalarTower.restrictScalars ℝ ℂ Packet
+noncomputable local instance : InnerProductSpace ℝ Packet := InnerProductSpace.complexToReal
+noncomputable local instance : Inner ℝ Packet :=
+  (InnerProductSpace.complexToReal : InnerProductSpace ℝ Packet).toInner
+
+set_option maxHeartbeats 6000000 in
+/-- One compact frame bound and dual-metric decay give a common ordinary
+    norm bound for the whole family of unit-terminal adjoints. -/
+theorem affineDualMetric_family_uniform_bound
+    {ι : Type*} {a b κ E : ℝ} (hab : a ≤ b) (hκ : 0 ≤ κ) (hE : 0 ≤ E)
+    (F : ℝ → Space ≃L[ℝ] Space) (z : ι → ℝ → Packet) (φ : ι → Packet)
+    (hφ : ∀ i, ‖φ i‖ ≤ 1)
+    (hframe : ∀ t ∈ Icc a b, ‖(F t).toContinuousLinearMap‖ ≤ E ∧
+      ‖(F t).symm.toContinuousLinearMap‖ ≤ E)
+    (hdecay : ∀ i t, t ∈ Icc a b → ‖affineFramePacketDualMetric (F t) (z i t)‖ ≤
+      Real.exp (-κ * (b - t)) * ‖affineFramePacketDualMetric (F b) (φ i)‖) :
+    let Z := 1 + ((‖complexAffineOperator‖ * ‖spatialTranspose‖) * E) ^ 2
+    0 < Z ∧ ∀ i t, t ∈ Icc a b → ‖z i t‖ ≤ Z := by
+  intro Z
+  have hZ : 0 < Z := by dsimp only [Z]; positivity
+  refine ⟨hZ, ?_⟩
+  intro i t ht
+  obtain ⟨_, hn⟩ := affineDualMetric_decay_norm_uniform hE F (z i) (φ i) (hφ i)
+    ⟨hab, le_rfl⟩ hframe (fun τ hτ => hdecay i τ hτ)
+  have harg : -κ * (b - t) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hκ) (sub_nonneg.mpr ht.2)
+  have hexp : Real.exp (-κ * (b - t)) ≤ 1 := Real.exp_le_one_iff.mpr harg
+  calc
+    ‖z i t‖ ≤ Z * Real.exp (-κ * (b - t)) := by simpa only [Z] using hn t ht
+    _ ≤ Z * 1 := mul_le_mul_of_nonneg_left hexp hZ.le
+    _ = Z := mul_one Z
+
+end NavierStokes

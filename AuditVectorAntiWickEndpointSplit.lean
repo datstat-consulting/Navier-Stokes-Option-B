@@ -1,0 +1,3 @@
+import VectorAntiWickEndpointSplit
+#print axioms NavierStokes.vectorShortTimeAntiWick_realAdjoint
+#print axioms NavierStokes.charged_endpoint_vectorAntiWick_or_complement

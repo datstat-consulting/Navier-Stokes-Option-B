@@ -1,0 +1,2 @@
+import ContinuousDetectorWorkPoint
+#print axioms NavierStokes.continuous_detectorWork_forces_state_norm

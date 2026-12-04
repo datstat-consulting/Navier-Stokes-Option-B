@@ -1,0 +1,2 @@
+import PeriodicAffineMetricForcedNamedTransposition
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_metricDrift_forcedNamedTransposition

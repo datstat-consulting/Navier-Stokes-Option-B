@@ -1,0 +1,4 @@
+import AffineSolenoidalComplementPackets
+import PeriodicAffineLeakageStateDefect
+#print axioms NavierStokes.solenoidalComplement_charged_work_forces_packet
+#print axioms NavierStokes.SolvesOn.periodicAffine_metricLeakage_solenoidal_or_stateDefect

@@ -1,0 +1,2 @@
+import PeriodicAffineMetricBoundedGenerator
+#print axioms NavierStokes.SolvesOn.exists_periodicLowFrequency_metricDrift_boundedGenerator

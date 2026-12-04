@@ -1,0 +1,2 @@
+import PeriodicAffineStoppedWindowResidualDescent
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_stoppedWindow_residual_descent

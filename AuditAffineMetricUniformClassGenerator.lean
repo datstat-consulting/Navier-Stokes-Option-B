@@ -1,0 +1,2 @@
+import AffineMetricUniformClassGenerator
+#print axioms NavierStokes.exists_affineMetric_uniformClass_corrected_generator

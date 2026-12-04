@@ -1,0 +1,4 @@
+import AffineCutoffAdjointGradient
+import PeriodicAffineHighBundleGradientBound
+#print axioms NavierStokes.exists_cutoffRealAdjoint_gradient_bound
+#print axioms NavierStokes.exists_affineSelectedHighBundle_scaledGradient_bound

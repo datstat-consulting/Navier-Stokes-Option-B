@@ -1,0 +1,4 @@
+import ForcedAdjointFixedHorizonCap
+import PeriodicAffineForcedPairedResidualDescent
+#print axioms NavierStokes.exists_forcedAdjoint_fixedHorizon_cap
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_pairedForcedWindow_residual_descent

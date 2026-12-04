@@ -1,0 +1,2 @@
+import PeriodicAffineRecordedForcedAlternative
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_recordedSolenoidalForcedAlternative

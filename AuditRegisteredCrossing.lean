@@ -1,0 +1,7 @@
+import PeriodicAffineMetricRegisteredCrossing
+import AffineDualMetricUniformDecay
+import PeriodicAffineMovingCoreCell
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_metricDrift_parent_or_residual_crossing
+#print axioms NavierStokes.exists_cutoffAdjointHighSourceBound
+#print axioms NavierStokes.affineDualMetric_decay_norm_uniform
+#print axioms NavierStokes.moving_affineCore_fits_centered_cells

@@ -1,0 +1,2 @@
+import HilbertForcedInvariantFamily
+#print axioms NavierStokes.exists_forced_invariant_adjoint_family

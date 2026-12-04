@@ -1,0 +1,3 @@
+import ExpandingAntiWickCollarTail
+#print axioms NavierStokes.isClosed_expandingAntiWickCollar
+#print axioms NavierStokes.expandingAntiWickMask_defect_le_collarTail

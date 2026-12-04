@@ -1,0 +1,2 @@
+import AffineBandCommutatorPaddedPacket
+#print axioms NavierStokes.affineBand_commutator_work_forces_interior_padded_packet

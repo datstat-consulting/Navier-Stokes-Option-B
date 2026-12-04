@@ -1,0 +1,3 @@
+import AffineSolenoidalForcedAdjoint
+#print axioms NavierStokes.exists_forced_annularSolenoidal_adjoint
+#print axioms NavierStokes.exists_annularSolenoidal_residual_endpoint_packet_or_source

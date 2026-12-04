@@ -1,0 +1,2 @@
+import PeriodicAffineSolenoidalLeakageDetectorSplit
+#print axioms NavierStokes.SolvesOn.periodicAffine_metricLeakage_solenoidalDetector_split

@@ -1,0 +1,4 @@
+import AntiWickMaskDefectTail
+import PeriodicAffineRecordedForcedCollar
+#print axioms NavierStokes.antiWick_maskDefect_le_phaseTail
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_recordedForced_collar_or_parent

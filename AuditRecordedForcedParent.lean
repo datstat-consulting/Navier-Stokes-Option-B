@@ -1,0 +1,2 @@
+import PeriodicAffineRecordedForcedParent
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_recordedForced_parent_or_residual

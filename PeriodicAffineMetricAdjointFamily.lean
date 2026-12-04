@@ -1,0 +1,81 @@
+import PeriodicAffineMetricAdmissibleFixedCoordinate
+import AffineBandDriftCoordinateIndependent
+import AffineDualMetricUniformDecay
+import AffineDualMetricDecayNorm
+
+open Filter MeasureTheory Set
+open scoped ContDiff ENNReal FourierTransform InnerProductSpace SchwartzMap Topology
+
+namespace NavierStokes
+
+local notation "V" => EuclideanSpace ℝ (Fin 3)
+local notation "C³" => EuclideanSpace ℂ (Fin 3)
+local notation "Packet" => Lp C³ 2 (volume : Measure V)
+local notation "vol" => (volume : Measure V)
+private noncomputable abbrev chart := EuclideanSpace.equiv (Fin 3) ℝ
+
+local instance : IsScalarTower ℝ ℂ Packet := IsScalarTower.restrictScalars ℝ ℂ Packet
+noncomputable local instance : InnerProductSpace ℝ Packet := InnerProductSpace.complexToReal
+noncomputable local instance : Inner ℝ Packet :=
+  (InnerProductSpace.complexToReal : InnerProductSpace ℝ Packet).toInner
+
+set_option maxRecDepth 4096
+
+set_option maxHeartbeats 15000000 in
+/-- Construct a family of continuum adjoints with one coordinate chosen
+    before the terminal test, with a common dual-metric decay estimate. -/
+theorem SolvesOn.exists_periodicLowFrequency_metricDrift_adjoint_family
+    {ι : Type*} {K : Set V} (hK : IsCompact K) {T ν origin M a b radius E κ H Rcut Kcut : ℝ}
+    {u₀ : Space → Space} {u : Velocity} {p : Pressure}
+    (hu : SolvesOn (before T) ν u₀ u p) (hν : 0 ≤ ν) (hM : 1 ≤ M) (hab : a < b)
+    (hκ : 0 < κ) (scale : ℝˣ) (center : ℝ → Space) (F : ℝ → Space ≃L[ℝ] Space)
+    (hclock : MapsTo (physicalTime scale origin) (Icc a b) (Ico 0 T))
+    (hchart : SolvesAffineChartOn
+      (fun t => periodicLowFrequencyVelocity M (fun x => u (x, physicalTime scale origin t)))
+      ((scale : ℝ)⁻¹ ^ 2) center F (Icc a b))
+    (χ : V → ℝ) (hχ : ContDiff ℝ ∞ χ) (hc : HasCompactSupport χ)
+    (hH : 0 ≤ H) (hRcut : 0 ≤ Rcut) (hKcut : 0 ≤ Kcut)
+    (hχ₁ : ∀ y, |χ y| ≤ 1)
+    (hχ' : ∀ i : Fin 3, ∀ y, |fderiv ℝ χ y (EuclideanSpace.basisFun (Fin 3) ℝ i)| ≤ Kcut)
+    (hsupp : tsupport χ ⊆ Metric.closedBall 0 Rcut)
+    (hessian : ∀ t ∈ Icc a b, ∀ y ∈ Metric.closedBall (0 : V) Rcut,
+      ‖fderiv ℝ (fderiv ℝ (euclideanParabolicLowVelocity scale (F t)
+        (periodicLowFrequencyVelocity M (fun z => u (z, physicalTime scale origin t)))
+        (center t))) y‖ ≤ H)
+    (hradius : 0 ≤ radius) (hE : 0 < E)
+    (hframe : ∀ t ∈ Icc a b, ‖(euclideanPressureFrame (F t)).toContinuousLinearMap‖ ≤ E)
+    (hbandRadius : ∀ ξ ∈ K, radius ≤ ‖ξ‖)
+    (hgapBudget : (κ + 3 * ((H * Rcut ^ 2) * Kcut) / 2) * E ^ 2 ≤
+      ν * ((2 * Real.pi) ^ 2 * radius ^ 2))
+    (padding : ℝ) :
+    ∃ C : Packet →L[ℝ] Packet,
+      (∀ u ∈ packetFourierBand K, RepresentsFourierSobolev 1 u (C u)) ∧
+      ∀ (φ : ι → Packet), (∀ i, φ i ∈ annularEuclideanSolenoidalBand K) →
+      ∃ z : ι → ℝ → Packet,
+        (∀ i, z i b = φ i) ∧
+        (∀ i, ContinuousOn (z i) (Icc a b)) ∧
+        (∀ i t, t ∈ Icc a b → z i t ∈ packetFourierBand K) ∧
+        (∀ i t, t ∈ Icc a b → ‖affineFramePacketDualMetric (F t) (z i t)‖ ≤
+          Real.exp (-κ * (b - t)) * ‖affineFramePacketDualMetric (F b) (φ i)‖) := by
+  classical
+  obtain ⟨_, _, C, _, hC⟩ := exists_packetFourierBand_sobolevOperator hK 1
+  refine ⟨C, hC, ?_⟩
+  intro φ hφ
+  have hfamily : ∀ i, ∃ z : ℝ → Packet,
+      z b = φ i ∧ ContinuousOn z (Icc a b) ∧
+      (∀ t ∈ Icc a b, z t ∈ packetFourierBand K) ∧
+      (∀ t ∈ Icc a b, ‖affineFramePacketDualMetric (F t) (z t)‖ ≤
+        Real.exp (-κ * (b - t)) * ‖affineFramePacketDualMetric (F b) (φ i)‖) := by
+    intro i
+    obtain ⟨B, D, z, _, _, _, hzterm, hevol, hband, hdecay⟩ :=
+      hu.exists_periodicLowFrequency_metricDrift_admissible_adjoint_with_coordinate
+        hK hν hM hab hκ scale center F hclock hchart χ hχ hc hH hRcut hKcut hχ₁ hχ'
+        hsupp hessian hradius hE hframe hbandRadius hgapBudget C hC padding (φ i) (hφ i)
+    refine ⟨z, hzterm, ?_, hband, hdecay⟩
+    intro t ht
+    exact (hevol t ht).continuousWithinAt
+  choose z hz using hfamily
+  exact ⟨z, fun i => (hz i).1, fun i => (hz i).2.1,
+    fun i => (hz i).2.2.1, fun i => (hz i).2.2.2⟩
+
+end NavierStokes

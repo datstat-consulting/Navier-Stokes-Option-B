@@ -1,0 +1,2 @@
+import PeriodicAffineForcedPairedResidualEvents
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_pairedForcedClippedWindow_residual_events

@@ -1,0 +1,4 @@
+import PeriodicAffineStoppedWindowResidualEvents
+import FiniteStrictDescentOfWindowRegistry
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_stoppedWindow_residual_events
+#print axioms NavierStokes.finite_strict_descent_of_window_registry

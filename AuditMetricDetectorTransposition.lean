@@ -1,0 +1,6 @@
+import AffineMetricLeakageDetectorSplit
+import AffineMetricOrderZeroDetectorBound
+import FixedTranspositionAlternative
+#print axioms NavierStokes.affineMetricLeakage_projectedDetector_work_split
+#print axioms NavierStokes.affineMetricOrderZeroLeakageDetector_uniform_bound
+#print axioms NavierStokes.charged_transposition_fixedPacket_or_two_works

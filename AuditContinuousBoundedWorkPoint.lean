@@ -1,0 +1,2 @@
+import ContinuousBoundedWorkPoint
+#print axioms NavierStokes.continuous_boundedWork_forces_state_norm

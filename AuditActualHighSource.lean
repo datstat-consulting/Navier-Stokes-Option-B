@@ -1,0 +1,2 @@
+import PeriodicAffineCutoffAdjointSourcePairing
+#print axioms NavierStokes.SolvesOn.exists_cutoffAdjoint_highSource_with_pairing

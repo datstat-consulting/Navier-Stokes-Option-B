@@ -1,0 +1,2 @@
+import PeriodicAffineOrderZeroDetectorFamilyBound
+#print axioms NavierStokes.SolvesOn.exists_periodicAffine_orderZeroDetector_family_bound

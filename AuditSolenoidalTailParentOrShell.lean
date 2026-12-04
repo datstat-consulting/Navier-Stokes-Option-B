@@ -1,0 +1,2 @@
+import PeriodicAffineSolenoidalTailParentOrShell
+#print axioms NavierStokes.SolvesOn.cutoffAdjoint_solenoidalTailWork_parent_or_shell

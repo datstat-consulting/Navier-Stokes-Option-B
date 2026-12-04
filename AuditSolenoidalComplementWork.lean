@@ -1,0 +1,2 @@
+import AffineSolenoidalComplementWork
+#print axioms NavierStokes.solenoidalComplement_detector_work_split

@@ -1,0 +1,2 @@
+import AffineSolenoidalProjectionFactorization
+#print axioms NavierStokes.annularSolenoidalProjection_eq_bandLeray

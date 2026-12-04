@@ -1,0 +1,3 @@
+import AffineUniformCoefficientOperators
+#print axioms NavierStokes.norm_affineFramePhysicalLeray_le_of_bounds
+#print axioms NavierStokes.norm_affineCompactBandDrift_le_of_bounds

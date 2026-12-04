@@ -1,0 +1,3 @@
+import VectorAntiWickComponentTail
+#print axioms NavierStokes.norm_vectorAntiWick_complement_sq_le_componentTails
+#print axioms NavierStokes.charged_endpoint_vectorAntiWick_or_componentTail
